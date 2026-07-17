@@ -1,0 +1,63 @@
+---
+alwaysApply: true
+---
+Корень проекта:
+- `main.py` — точка входа PyQt6-приложения.
+  # Главное окно центрируется на активном экране при показе.
+  # Запуск: .\procject_venv\Scripts\python.exe .\main.py
+ - `buttons.py` — фабрики чёрных полноширинных кнопок и шапки (create_header, make_full_width_button).
+ - `go_panel.py` — панель быстрого доступа под шапкой (метрики в одну строку).
+ - `footer_panel.py` — нижняя панель с кнопками действий.
+ - `scroll_menu.py` — горизонтальная прокручиваемая панель заказов/дедлайнов.
+ - `add_card_dialog.py` — диалог добавления карточки (ввод только названия).
+ - `datebase/db.py` — асинхронный доступ к SQLite (создание таблиц, добавление, выборки).
+
+Виртуальное окружение:
+- `procject_venv/` — изолированное окружение Python с установленными зависимостями (PyQt6 и др.).
+  # Укажите этот интерпретатор в IDE, чтобы убрать подсветку "Import ... could not be resolved".
+
+Служебные правила:
+- `.cursor/rules/project-context.mdc` — правила работы с проектом, стиль, требования.
+
+Логи БД:
+- `datebase/db.p` — файл для записи всех запросов к базе данных (при их появлении).
+  # Формат: одна запись на строку, произвольный текст/JSON.
+
+Примечания:
+- Используется строго PyQt6, окна центрируются для всех мониторов.
+- Стиль кода соответствует PEP8 и ООП-подходу (docstring, типы возврата).
+
+База данных (SQLite):
+- Таблицы:
+  - `teams` (карточки/проекты): `id`, `name`, `description`, `created_at`.
+  - `work_project` (записи, привязанные к карточке):
+    - `id` PK, `team_id` FK→`teams(id)` ON DELETE CASCADE
+    - `number` — порядковый номер записи внутри карточки
+    - `name`, `description`
+    - `urgency` — 0/1
+    - `created_at`
+
+Методы БД (async):
+- `db.create_tables()`, `db.add_team(name, description='')`, `db.list_teams()`
+- `db.get_team_id(team_name)`, `db.add_work_project(team_name, name, description, urgency)`
+
+Методы БД (sync, для UI):
+- `list_teams_sync()`, `add_team_sync(name, description='')`, `delete_team_sync(name)`
+- `add_work_project_sync(team_name, name, description, urgency)`, `list_work_projects_sync(team_name)`
+
+Поток данных (добавление карточки):
+- Кнопка `Добавить` (нижняя панель) → `_on_add_card` в `main.py`.
+- Открывается `show_add_card_dialog` → пользователь вводит название.
+- При подтверждении: `db.add_team(name)` (async, через `asyncio.run`).
+- При успехе: `create_menu_bar()` пересобирает центральную часть и карточка появляется.
+
+Интеграция панелей:
+- Шапка: `buttons.create_header`.
+- Под шапкой: `go_panel.create_go_panel` (метрики).
+- Далее: `scroll_menu.create_scroll_menu` (карточки/лента).
+- Снизу: `footer_panel.create_footer`.
+
+Запуск проекта:
+- Активировать окружение и запустить `main.py`:
+  .\procject_venv\Scripts\python.exe .\main.py
+

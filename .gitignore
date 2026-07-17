@@ -1,0 +1,41 @@
+# Virtual environment
+procject_venv/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE / editor
+.idea/
+.vscode/
+.cursor/
+*.swp
+*~
+
+# Local DB and logs
+database.db
+*.log
+
+# Certificates / secrets
+*.crt
+*.key
+*.pem
+
+# Office / coursework docs (not part of the app)
+*.doc
+*.docx
+*.pdf
+*.tmp
+~$*
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
